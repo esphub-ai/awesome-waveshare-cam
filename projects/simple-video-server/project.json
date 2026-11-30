@@ -1,0 +1,24 @@
+{
+  "id": "c0afee58-8027-44c9-b325-83411799c8c6",
+  "name": "Waveshare ESP32-S3 Camera Video Server",
+  "description": "Official Waveshare ESP-IDF camera web server with MJPEG streaming, JPEG snapshots, and camera settings.",
+  "boards": [
+    "waveshare/esp32-s3-cam-gc0308",
+    "waveshare/esp32-s3-cam-gc2145",
+    "waveshare/esp32-s3-cam-ov3660",
+    "waveshare/esp32-s3-cam-ov5640"
+  ],
+  "upstream": "https://github.com/waveshareteam/ESP32-S3-CAM-OVxxxx/tree/72af9302030bb6f018d5c21b1225005481e09fda/examples/ESP-IDF-v5.5.1/01_simple_video_server",
+  "tags": [],
+  "author_id": "waveshare",
+  "images": [
+    {
+      "file": "images/cover.png",
+      "is_cover": true
+    },
+    {
+      "file": "images/settings.png",
+      "is_cover": false
+    }
+  ]
+}
