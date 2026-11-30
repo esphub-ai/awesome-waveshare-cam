@@ -1,0 +1,3 @@
+dependencies:
+  camera_demo:
+    path: "${EH_PROJECT_DIR}/camera_demo"

@@ -1,0 +1,86 @@
+--- a/examples/ESP-IDF-v5.5.1/01_simple_video_server/main/main.c
++++ b/examples/ESP-IDF-v5.5.1/01_simple_video_server/main/main.c
+@@ -4,6 +4,7 @@
+  * SPDX-License-Identifier: ESPRESSIF MIT
+  */
+ 
++#include <inttypes.h>
+ #include <string.h>
+ #include <fcntl.h>
+ #include <sys/ioctl.h>
+@@ -22,17 +23,11 @@
+ #include "nvs_flash.h"
+ #include "esp_check.h"
+ #include "esp_http_server.h"
+-#include "protocol_examples_common.h"
+ #include "mdns.h"
+ #include "lwip/inet.h"
+ #include "lwip/apps/netbiosns.h"
+ #include "example_video_common.h"
+ 
+-#include "iot_button.h"
+-#include "button_gpio.h"
+-
+-#include "esp_cam_sensor.h"
+-#include "gc0308.h"
+ #include "custom_io_expander_ch32v003.h"
+ 
+ 
+@@ -48,7 +43,7 @@
+ 
+ static const char *STREAM_CONTENT_TYPE = "multipart/x-mixed-replace;boundary=" EXAMPLE_PART_BOUNDARY;
+ static const char *STREAM_BOUNDARY = "\r\n--" EXAMPLE_PART_BOUNDARY "\r\n";
+-static const char *STREAM_PART = "Content-Type: image/jpeg\r\nContent-Length: %u\r\nX-Timestamp: %d.%06d\r\n\r\n";
++static const char *STREAM_PART = "Content-Type: image/jpeg\r\nContent-Length: %u\r\nX-Timestamp: %" PRId64 ".%06ld\r\n\r\n";
+ static esp_io_expander_handle_t io_expander = NULL;
+ 
+ extern const uint8_t index_html_gz_start[] asm("_binary_index_html_gz_start");
+@@ -143,7 +138,6 @@
+ 
+ 
+ 
+-static esp_err_t set_hflip_with_stream_restart(web_cam_video_t *video, uint8_t enable);
+ 
+ 
+ 
+@@ -459,7 +453,7 @@
+         }
+ 
+         ESP_GOTO_ON_ERROR(clock_gettime(CLOCK_MONOTONIC, &ts), fail0, TAG, "failed to get time");
+-        ESP_GOTO_ON_FALSE((hlen = snprintf(http_string, sizeof(http_string), STREAM_PART, jpeg_encoded_size, ts.tv_sec, ts.tv_nsec)) > 0,
++        ESP_GOTO_ON_FALSE((hlen = snprintf(http_string, sizeof(http_string), STREAM_PART, jpeg_encoded_size, (int64_t)ts.tv_sec, ts.tv_nsec / 1000)) > 0,
+                           ESP_FAIL, fail0, TAG, "failed to format part buffer");
+         ESP_GOTO_ON_ERROR(httpd_resp_send_chunk(req, http_string, hlen), fail0, TAG, "failed to send boundary");
+ 
+@@ -812,15 +806,11 @@
+     return ret;
+ }
+ 
++void esphub_camera_start(void);
++
+ void app_main(void)
+ {
+-    esp_err_t ret = nvs_flash_init();
+-    if (ret == ESP_ERR_NVS_NO_FREE_PAGES || ret == ESP_ERR_NVS_NEW_VERSION_FOUND) {
+-        // NVS partition was truncated and needs to be erased
+-        // Retry nvs_flash_init
+-        ESP_ERROR_CHECK(nvs_flash_erase());
+-        ESP_ERROR_CHECK(nvs_flash_init());
+-    }
++    ESP_ERROR_CHECK(nvs_flash_init());
+ 
+     /*For camera devices that require the host to provide XCLK, the video_init() must be called immediately after the device is restarted,
+     otherwise the camera device may not be able to start due to the lack of the main clock.*/
+@@ -833,11 +823,7 @@
+     netbiosns_init();
+     netbiosns_set_name(EXAMPLE_MDNS_HOST_NAME);
+ 
+-    /* This helper function configures Wi-Fi or Ethernet, as selected in menuconfig.
+-     * Read "Establishing Wi-Fi or Ethernet Connection" section in
+-     * examples/protocols/README.md for more information about this function.
+-     */
+-    ESP_ERROR_CHECK(example_connect());
++    esphub_camera_start();
+ 
+     web_cam_video_config_t config[] = {
+ #if EXAMPLE_ENABLE_MIPI_CSI_CAM_SENSOR
