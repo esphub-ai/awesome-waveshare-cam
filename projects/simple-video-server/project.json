@@ -10,5 +10,15 @@
   ],
   "upstream": "https://github.com/waveshareteam/ESP32-S3-CAM-OVxxxx/tree/72af9302030bb6f018d5c21b1225005481e09fda/examples/ESP-IDF-v5.5.1/01_simple_video_server",
   "tags": [],
-  "author_id": "waveshare"
+  "author_id": "waveshare",
+  "images": [
+    {
+      "file": "images/cover.png",
+      "is_cover": true
+    },
+    {
+      "file": "images/settings.png",
+      "is_cover": false
+    }
+  ]
 }
