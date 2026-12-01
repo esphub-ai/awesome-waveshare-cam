@@ -1,7 +1,7 @@
 {
   "id": "c0afee58-8027-44c9-b325-83411799c8c6",
   "name": "Waveshare ESP32-S3 Camera Video Server",
-  "description": "Official Waveshare ESP-IDF camera web server with MJPEG streaming, JPEG snapshots, and camera settings.",
+  "description": "EspHub port of waveshareteam/ESP32-S3-CAM-OVxxxx (commit 72af9302) for Waveshare ESP32-S3-CAM-GC0308, Waveshare ESP32-S3-CAM-GC2145, Waveshare ESP32-S3-CAM-OV3660, and Waveshare ESP32-S3-CAM-OV5640. Official Waveshare ESP-IDF camera web server with MJPEG streaming, JPEG snapshots, and camera settings.",
   "boards": [
     "waveshare/esp32-s3-cam-gc0308",
     "waveshare/esp32-s3-cam-gc2145",

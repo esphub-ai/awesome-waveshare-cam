@@ -1,7 +1,7 @@
 {
   "id": "1d51de9c-f8f0-4423-ab2a-73c2479e428c",
   "name": "ESP32-S3-CAM-GC2145 Chip Info",
-  "description": "Print the ESP32-S3 revision, physical flash size and radio features on the provisioning console.",
+  "description": "EspHub adaptation for Waveshare ESP32-S3-CAM-GC2145 based on espressif/esp-idf hello world example (tag v5.5.4). Print the ESP32-S3 revision, physical flash size and radio features on the provisioning console.",
   "boards": [
     "waveshare/esp32-s3-cam-gc2145"
   ],

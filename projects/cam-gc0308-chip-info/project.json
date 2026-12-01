@@ -1,7 +1,7 @@
 {
   "id": "8e241e44-76d7-4b58-9f99-391b2f491192",
   "name": "ESP32-S3-CAM-GC0308 Chip Info",
-  "description": "Print the ESP32-S3 revision, physical flash size and radio features on the provisioning console.",
+  "description": "EspHub adaptation for Waveshare ESP32-S3-CAM-GC0308 based on espressif/esp-idf hello world example (tag v5.5.4). Print the ESP32-S3 revision, physical flash size and radio features on the provisioning console.",
   "boards": [
     "waveshare/esp32-s3-cam-gc0308"
   ],

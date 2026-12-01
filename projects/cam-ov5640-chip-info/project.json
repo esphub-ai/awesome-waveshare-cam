@@ -1,7 +1,7 @@
 {
   "id": "90a21760-51bd-41c9-af09-563ee3fed012",
   "name": "ESP32-S3-CAM-OV5640 Chip Info",
-  "description": "Print the ESP32-S3 revision, physical flash size and radio features on the provisioning console.",
+  "description": "EspHub adaptation for Waveshare ESP32-S3-CAM-OV5640 based on espressif/esp-idf hello world example (tag v5.5.4). Print the ESP32-S3 revision, physical flash size and radio features on the provisioning console.",
   "boards": [
     "waveshare/esp32-s3-cam-ov5640"
   ],
