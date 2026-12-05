@@ -2,6 +2,15 @@
 
 EspHub projects and firmware examples for the **Waveshare ESP32-S3 Camera** series (`waveshare/esp32-s3-cam-gc0308`, `waveshare/esp32-s3-cam-gc2145`, `waveshare/esp32-s3-cam-ov3660`, `waveshare/esp32-s3-cam-ov5640`).
 
+## On EspHub
+
+[EspHub](https://esphub.ai) gives coding agents such as Claude Code, Codex, and Cursor MCP tools to build, wirelessly OTA-flash, roll back, and remotely access ESP32 boards. The projects in this repository are published to the EspHub catalog and can be installed over the air.
+
+- **Board pages:** [Waveshare ESP32-S3-CAM-GC0308](https://esphub.ai/boards/waveshare/esp32-s3-cam-gc0308) · [Waveshare ESP32-S3-CAM-GC2145](https://esphub.ai/boards/waveshare/esp32-s3-cam-gc2145) · [Waveshare ESP32-S3-CAM-OV3660](https://esphub.ai/boards/waveshare/esp32-s3-cam-ov3660) · [Waveshare ESP32-S3-CAM-OV5640](https://esphub.ai/boards/waveshare/esp32-s3-cam-ov5640)
+- **Project pages:** [Waveshare ESP32-S3 Camera Video Server](https://esphub.ai/projects/waveshare-esp32-s3-camera-video-server)
+- **Compare:** [ESP32 boards for voice & AI assistants](https://esphub.ai/boards/best/esp32-voice-ai) · [ESP32 camera boards](https://esphub.ai/boards/best/esp32-camera)
+- **Browse:** [All Waveshare boards](https://esphub.ai/boards/waveshare) · [All ESP32 boards](https://esphub.ai/boards) · [All projects](https://esphub.ai/projects)
+
 ## Supported Boards
 
 | Board ID | Model | SoC | Flash | PSRAM |
